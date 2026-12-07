@@ -14,6 +14,7 @@ package x64
 
 import (
 	"fmt"
+	"runtime"
 	"runtime/goos"
 	_ "unsafe"
 
@@ -96,9 +97,9 @@ func init() {
 	print("initializing EFI services\n")
 
 	if err := UEFI.Init(imageHandle, systemTable); err != nil {
-		fmt.Printf("could not initialize EFI services, %v\n", err)
+		panic(fmt.Sprintf("could not initialize EFI services, %v", err))
 	}
 
-	// allocate runtime heap in UEFI memory
-	allocateHeap()
+	start, end := runtime.MemRegion()
+	fmt.Printf("EFI runtime memory [%#x, %#x)\n", start, end)
 }
